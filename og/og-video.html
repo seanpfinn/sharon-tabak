@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+*{box-sizing:border-box}html,body{margin:0;width:1200px;height:630px;overflow:hidden;background:#0A0E1A}
+#st{position:relative;width:1200px;height:630px;overflow:hidden;font-family:Figtree,sans-serif;color:#F6F1E8}
+#sky{position:absolute;inset:0}
+#stars{position:absolute;inset:0}
+#hz{position:absolute;left:0;right:0;top:470px;height:1px;background:linear-gradient(90deg,transparent,rgba(255,210,189,.8) 25%,rgba(255,210,189,.8) 75%,transparent)}
+#ground{position:absolute;left:0;right:0;top:471px;bottom:0;background:linear-gradient(#141020,#0A0E1A)}
+#sunclip{position:absolute;left:600px;top:250px;width:300px;height:220px;margin-left:-150px;overflow:hidden}
+#sun{position:absolute;left:150px;width:150px;height:150px;margin-left:-75px;background:linear-gradient(135deg,#FF8A6B,#FF5757 55%,#E9474F);will-change:transform}
+#glow{position:absolute;left:600px;top:470px;width:1000px;height:260px;margin:-130px 0 0 -500px;background:radial-gradient(closest-side,rgba(255,110,95,.45),transparent)}
+#refl{position:absolute;left:600px;top:476px;width:110px;margin-left:-55px;height:70px;background:repeating-linear-gradient(180deg,rgba(255,87,87,.55) 0 2px,transparent 2px 9px);-webkit-mask-image:linear-gradient(#000,transparent)}
+#wm{position:absolute;left:0;right:0;top:54px;text-align:center;font:600 26px/1 "Josefin Sans";letter-spacing:.18em;will-change:transform,opacity}
+#wm i{display:inline-block;width:.62em;height:.62em;background:#FF5757;transform:rotate(45deg) translateY(-.05em);margin:0 .14em 0 .1em}
+#hl{position:absolute;left:0;right:0;top:118px;text-align:center;font:600 48px/1.06 "Josefin Sans";text-transform:uppercase}
+#hl .ln{display:block;overflow:hidden;padding:.12em .2em .04em;margin:-.12em 0 -.04em}
+#hl .ln span{display:inline-block;will-change:transform}
+#tick{position:absolute;left:0;right:0;bottom:0;height:52px;background:#FF5757;color:#12141C;overflow:hidden;white-space:nowrap;font:600 17px/52px "Josefin Sans";letter-spacing:.14em;text-transform:uppercase}
+#tick div{position:absolute;left:0;top:0;will-change:transform}
+#pill{position:absolute;right:40px;bottom:72px;display:flex;align-items:center;gap:10px;background:rgba(18,20,30,.94);border-radius:20px;padding:6px;box-shadow:0 16px 40px -12px rgba(0,0,0,.6),inset 0 0 0 1px rgba(246,241,232,.12);will-change:transform,opacity}
+#pill span{padding:0 14px;font:600 14px Figtree;color:rgba(246,241,232,.8)}
+#pill b{background:#FF5757;color:#12141C;border-radius:14px;padding:13px 20px;font:700 16px Figtree}
+</style></head><body><div id="st">
+<div id="sky"></div><svg id="stars" viewBox="0 0 1200 630"></svg>
+<div id="glow"></div><div id="sunclip"><div id="sun"></div></div><div id="hz"></div><div id="ground"></div><div id="refl"></div>
+<div id="wm">SHAR<i></i>N TABAK</div>
+<div id="hl"><span class="ln"><span>Transform life's hardest moments</span></span><span class="ln"><span>into your greatest comeback</span></span></div>
+<div id="pill"><span>Certified Jay Shetty Life Coach</span><b>Book a free call</b></div>
+<div id="tick"><div id="tk"></div></div>
+</div>
+<script>
+var seed=11;function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
+var st=document.getElementById('stars'),s='';for(var i=0;i<110;i++){s+='<circle cx="'+(rnd()*1200).toFixed(1)+'" cy="'+(rnd()*rnd()*440).toFixed(1)+'" r="'+[.7,.9,1.2][i%3]+'" fill="#F6F1E8" opacity="'+(.2+rnd()*.6).toFixed(2)+'"/>'}st.innerHTML=s;
+var item='Soulful, not superficial  ◆  Free 30-minute call  ◆  No pressure, no cost  ◆  Certified Jay Shetty Life Coach  ◆  ';
+document.getElementById('tk').textContent=item+item+item+item;
+function cl(x){return Math.max(0,Math.min(1,x))}
+function eo(x){x=cl(x);return 1-Math.pow(1-x,3)}
+function spring(x){x=cl(x);return 1-Math.exp(-6.5*x)*Math.cos(9*x)}
+var E={sky:document.getElementById('sky'),sun:document.getElementById('sun'),glow:document.getElementById('glow'),refl:document.getElementById('refl'),wm:document.getElementById('wm'),lns:[].slice.call(document.querySelectorAll('#hl .ln span')),tk:document.getElementById('tk'),pill:document.getElementById('pill'),stars:document.getElementById('stars')};
+function render(t){
+  var rise=eo((t-.2)/3.2);
+  var dawn=rise;
+  E.sky.style.background='radial-gradient(120% 80% at 50% 75%, rgba(255,87,87,'+(.12+dawn*.3).toFixed(3)+') 0%, rgba(255,87,87,0) 55%), linear-gradient(#0A0E1A 0%, #10162A 55%, #1C1830 75%)';
+  E.stars.style.opacity=(.9-dawn*.45).toFixed(3);
+  var y=220-rise*150; E.sun.style.transform='translate3d(0,'+y.toFixed(2)+'px,0) rotate(45deg)';
+  E.glow.style.opacity=(.3+rise*.7).toFixed(3); E.refl.style.opacity=(rise*.6).toFixed(3);
+  var w=eo((t-1.6)/.8); E.wm.style.opacity=w.toFixed(3); E.wm.style.transform='translate3d(0,'+((1-w)*14).toFixed(2)+'px,0)';
+  E.lns.forEach(function(l,i){var p=eo((t-2.1-i*.18)/.9);l.style.transform='translate3d(0,'+((1-p)*110).toFixed(2)+'%,0)'});
+  var tx=-Math.round(Math.max(0,t-.5)*60); E.tk.style.transform='translate3d('+tx+'px,0,0)';
+  var pp=cl((t-5.4)/.9), sp=spring(pp); E.pill.style.opacity=cl((t-5.4)/.25).toFixed(3); E.pill.style.transform='translate3d(0,'+((1-sp)*90).toFixed(2)+'px,0)';
+}
+render(0);
+</script></body></html>
